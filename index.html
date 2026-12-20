@@ -1,0 +1,870 @@
+	<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoShop 5 — Панель управления</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #090e15;
+  --card: #111923;
+  --border: #233040;
+  --green: #32d583;
+  --muted: #8b9bb0;
+  --white: #edf3fa;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5%;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.badge {
+  background: #133528;
+  color: var(--green);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+p, small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.stats .card {
+  margin: 0;
+}
+
+.value {
+  margin-top: 12px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.green {
+  color: var(--green);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input, textarea, select {
+  width: 100%;
+  background: #0a111b;
+  color: white;
+  border: 1px solid #2a394c;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--green);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 115px;
+}
+
+button, .button {
+  display: inline-block;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  background: var(--green);
+  color: #062617;
+  text-decoration: none;
+  text-align: center;
+}
+
+button:hover, .button:hover {
+  filter: brightness(1.12);
+}
+
+.secondary {
+  background: #233044;
+  color: white;
+}
+
+.danger {
+  background: #3c1e28;
+  color: #ff8793;
+}
+
+.full {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.product small {
+  display: block;
+  margin-top: 5px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.quantity button {
+  padding: 8px 12px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.total {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.notice {
+  padding: 13px;
+  background: #342b16;
+  color: #f3ca70;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.status {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.offline {
+  color: #f1bc65;
+}
+
+#logs {
+  background: #080e16;
+  border-radius: 12px;
+  padding: 15px;
+  max-height: 245px;
+  overflow-y: auto;
+  color: #8fdda9;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stats .card {
+    padding: 13px;
+  }
+
+  .value {
+    font-size: 18px;
+  }
+
+  .stats small {
+    font-size: 11px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .product {
+    flex-wrap: wrap;
+  }
+
+  .product-name {
+    min-width: 130px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .badge {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AutoShop<span>5</span></div>
+  <div class="badge">● Локальная версия</div>
+</header>
+
+<main>
+
+  <h1>Панель управления</h1>
+  <p>Подготовка покупок и контроль расходов</p>
+
+  <div class="stats">
+    <div class="card">
+      <small>Товаров</small>
+      <div class="value" id="count">0</div>
+    </div>
+
+    <div class="card">
+      <small>Стоимость</small>
+      <div class="value" id="sum">0 ₽</div>
+    </div>
+
+    <div class="card">
+      <small>Ожид. скидка</small>
+      <div class="value green" id="saving">0 ₽</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+
+      <section class="card">
+        <h2>🛒 Моя корзина</h2>
+
+        <label for="name">Название товара</label>
+        <input id="name" placeholder="Например, молоко 1 л">
+
+        <div class="row">
+          <div>
+            <label for="price">Цена, ₽</label>
+            <input id="price" type="number"
+                   min="0" step="0.01" placeholder="89">
+          </div>
+
+          <div>
+            <label for="qty">Количество</label>
+            <input id="qty" type="number"
+                   min="1" max="999" value="1">
+          </div>
+        </div>
+
+        <button class="full" id="addBtn">
+          + Добавить товар
+        </button>
+
+        <div id="products"></div>
+
+        <div class="row">
+          <button class="secondary" id="copyBtn">
+            Копировать список
+          </button>
+
+          <button class="danger" id="clearBtn">
+            Очистить
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📋 Импорт списка товаров</h2>
+
+        <small>
+          Формат: название; количество; цена за единицу
+        </small>
+
+        <label for="bulk">Список товаров</label>
+
+        <textarea id="bulk"
+          placeholder="Молоко 1 л; 2; 89&#10;Хлеб; 1; 45&#10;Яйца С1; 2; 109"></textarea>
+
+        <button class="secondary full" id="importBtn">
+          Импортировать товары
+        </button>
+      </section>
+
+      <section class="card">
+        <h2>📍 Доставка</h2>
+
+        <label for="city">Город</label>
+        <input id="city" placeholder="Москва">
+
+        <label for="address">Адрес доставки</label>
+        <input id="address" placeholder="Улица, дом">
+
+        <div class="row">
+          <div>
+            <label for="flat">Квартира</label>
+            <input id="flat" placeholder="15">
+          </div>
+
+          <div>
+            <label for="floor">Этаж</label>
+            <input id="floor" placeholder="3">
+          </div>
+        </div>
+
+        <label for="comment">Комментарий курьеру</label>
+        <textarea id="comment"
+          placeholder="Позвонить при доставке"></textarea>
+
+        <small>
+          Адрес используется только на этой странице.
+          После перезагрузки он очищается.
+        </small>
+      </section>
+
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>🎟 Промокод</h2>
+
+        <label for="promo">Введите промокод</label>
+        <input id="promo" placeholder="Промокод">
+
+        <label for="discount">
+          Предполагаемая скидка, ₽
+        </label>
+
+        <input id="discount" type="number"
+               min="0" step="0.01" value="0">
+
+        <label for="delivery">Доставка и сборы, ₽</label>
+        <input id="delivery" type="number"
+               min="0" step="0.01" value="0">
+
+        <label for="limit">Максимальная сумма, ₽</label>
+        <input id="limit" type="number"
+               min="0" step="0.01" value="1500">
+
+        <div class="notice">
+          Промокод проверяется в официальном магазине.
+          Здесь отображается предварительный расчёт.
+        </div>
+
+        <button class="secondary full" id="promoBtn">
+          Скопировать промокод
+        </button>
+      </section>
+
+      <section class="card">
+        <h2>💰 Итог заказа</h2>
+
+        <div class="summary">
+          <span>Товары</span>
+          <span id="subtotal">0 ₽</span>
+        </div>
+
+        <div class="summary green">
+          <span>Ожидаемая скидка</span>
+          <span id="discountText">0 ₽</span>
+        </div>
+
+        <div class="summary">
+          <span>Доставка и сборы</span>
+          <span id="deliveryText">0 ₽</span>
+        </div>
+
+        <div class="summary total">
+          <span>Итого</span>
+          <span id="total" class="green">0 ₽</span>
+        </div>
+
+        <div id="limitStatus" class="notice"></div>
+
+        <button class="full" id="prepareBtn">
+          ▶ Подготовить корзину
+        </button>
+
+        <a href="https://5ka.ru/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button secondary full"
+           id="shopLink">
+           Открыть «Пятёрочку» ↗
+        </a>
+
+        <p>🔒 Оформление и оплата только вручную.</p>
+      </section>
+
+      <section class="card">
+        <h2>⚙️ Подключения</h2>
+
+        <div class="status">
+          <span>Интерфейс сайта</span>
+          <span class="green">● Работает</span>
+        </div>
+
+        <div class="status">
+          <span>Dolphin Anty</span>
+          <span class="offline">Не подключён</span>
+        </div>
+
+        <div class="status">
+          <span>Магазин</span>
+          <span class="offline">Не подключён</span>
+        </div>
+
+        <div class="status">
+          <span>Telegram</span>
+          <span class="offline">Не подключён</span>
+        </div>
+
+        <div class="status">
+          <span>Оплата</span>
+          <span class="green">Ручная</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📋 Журнал действий</h2>
+        <div id="logs" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  AutoShop 5 • Версия 1.0 • Независимый помощник покупателя
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const money = value =>
+  new Intl.NumberFormat("ru-RU", {
+    style: "currency",
+    currency: "RUB",
+    maximumFractionDigits: 2
+  }).format(value / 100);
+
+let cart = [];
+
+function validItem(item) {
+  return item &&
+    typeof item.name === "string" &&
+    item.name.length > 0 &&
+    item.name.length <= 200 &&
+    Number.isInteger(item.qty) &&
+    item.qty > 0 && item.qty <= 999 &&
+    Number.isInteger(item.price) &&
+    item.price >= 0 && item.price <= 100000000;
+}
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("autoshop5-cart") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    cart = saved.filter(validItem).slice(0, 500);
+  }
+} catch {
+  cart = [];
+}
+
+function log(message) {
+  const line = document.createElement("div");
+  const time = new Date().toLocaleTimeString("ru-RU");
+
+  line.textContent = `[${time}] ${message}`;
+  $("logs").prepend(line);
+
+  while ($("logs").children.length > 100) {
+    $("logs").lastChild.remove();
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      "autoshop5-cart",
+      JSON.stringify(cart)
+    );
+  } catch {
+    log("Не удалось сохранить корзину в браузере.");
+  }
+}
+
+function readMoney(id) {
+  const n = Number($(id).value);
+
+  if (!Number.isFinite(n) || n < 0 || n > 100000000) {
+    return 0;
+  }
+
+  return Math.round(n * 100);
+}
+
+function calculate() {
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.qty, 0
+  );
+
+  const count = cart.reduce(
+    (sum, item) => sum + item.qty, 0
+  );
+
+  const discount = Math.min(
+    readMoney("discount"), subtotal
+  );
+
+  const delivery = readMoney("delivery");
+  const limit = readMoney("limit");
+  const total = subtotal - discount + delivery;
+
+  $("count").textContent = count;
+  $("sum").textContent = money(subtotal);
+  $("saving").textContent = money(discount);
+  $("subtotal").textContent = money(subtotal);
+  $("discountText").textContent = "−" + money(discount);
+  $("deliveryText").textContent = money(delivery);
+  $("total").textContent = money(total);
+
+  const status = $("limitStatus");
+
+  if (!cart.length) {
+    status.textContent = "Добавьте товары в корзину.";
+  } else if (limit > 0 && total > limit) {
+    status.textContent =
+      "⚠ Лимит превышен на " + money(total - limit);
+  } else {
+    status.textContent =
+      "✓ Предварительная сумма в пределах лимита.";
+  }
+
+  return { total, limit };
+}
+
+function makeButton(text, className, handler) {
+  const button = document.createElement("button");
+  button.textContent = text;
+  button.className = className;
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function render() {
+  const container = $("products");
+  container.replaceChildren();
+
+  if (!cart.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Корзина пока пуста.";
+    container.append(empty);
+  }
+
+  cart.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "product";
+
+    const name = document.createElement("div");
+    name.className = "product-name";
+    name.textContent = item.name;
+
+    const info = document.createElement("small");
+    info.textContent =
+      money(item.price) + " × " + item.qty;
+
+    name.append(info);
+
+    const controls = document.createElement("div");
+    controls.className = "quantity";
+
+    const number = document.createElement("span");
+    number.textContent = item.qty;
+
+    controls.append(
+      makeButton("−", "secondary", () => {
+        if (item.qty > 1) item.qty--;
+        update();
+      }),
+      number,
+      makeButton("+", "secondary", () => {
+        if (item.qty < 999) item.qty++;
+        update();
+      })
+    );
+
+    const cost = document.createElement("strong");
+    cost.textContent = money(item.price * item.qty);
+
+    const remove = makeButton("×", "danger", () => {
+      cart.splice(index, 1);
+      log("Товар удалён.");
+      update();
+    });
+
+    remove.setAttribute("aria-label", "Удалить товар");
+
+    row.append(name, controls, cost, remove);
+    container.append(row);
+  });
+
+  calculate();
+}
+
+function update() {
+  save();
+  render();
+}
+
+$("addBtn").addEventListener("click", () => {
+  const item = {
+    name: $("name").value.trim(),
+    qty: Number($("qty").value),
+    price: Math.round(Number($("price").value) * 100)
+  };
+
+  if (!validItem(item) || !$("price").value) {
+    log("Ошибка: проверьте название, цену и количество.");
+    return;
+  }
+
+  if (cart.length >= 500) {
+    log("Достигнут лимит позиций.");
+    return;
+  }
+
+  cart.push(item);
+
+  $("name").value = "";
+  $("price").value = "";
+  $("qty").value = 1;
+
+  log("Добавлен товар: " + item.name);
+  update();
+});
+
+$("importBtn").addEventListener("click", () => {
+  const lines = $("bulk").value.split("\n");
+  let added = 0;
+  let errors = 0;
+
+  for (const line of lines) {
+    if (!line.trim()) continue;
+
+    const parts = line.split(";").map(s => s.trim());
+
+    if (parts.length !== 3 || !parts[2]) {
+      errors++;
+      continue;
+    }
+
+    const item = {
+      name: parts[0],
+      qty: Number(parts[1]),
+      price: Math.round(
+        Number(parts[2].replace(",", ".")) * 100
+      )
+    };
+
+    if (!validItem(item) || cart.length >= 500) {
+      errors++;
+      continue;
+    }
+
+    cart.push(item);
+    added++;
+  }
+
+  log(`Импортировано: ${added}. Ошибок: ${errors}.`);
+
+  if (added && !errors) $("bulk").value = "";
+
+  update();
+});
+
+$("clearBtn").addEventListener("click", () => {
+  if (!cart.length) return;
+
+  if (confirm("Очистить всю корзину?")) {
+    cart = [];
+    update();
+    log("Корзина очищена.");
+  }
+});
+
+function shoppingList() {
+  return cart.map(item =>
+    `${item.name} — ${item.qty} шт.`
+  ).join("\n");
+}
+
+async function copyText(text) {
+  if (!text) {
+    log("Нет данных для копирования.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    log("Скопировано в буфер обмена.");
+  } catch {
+    window.prompt("Скопируйте текст вручную:", text);
+  }
+}
+
+$("copyBtn").addEventListener("click", () => {
+  copyText(shoppingList());
+});
+
+$("promoBtn").addEventListener("click", () => {
+  copyText($("promo").value.trim());
+});
+
+$("prepareBtn").addEventListener("click", () => {
+  if (!cart.length) {
+    log("Ошибка: корзина пуста.");
+    return;
+  }
+
+  const { total, limit } = calculate();
+
+  if (limit > 0 && total > limit) {
+    log("Подготовка остановлена: превышен лимит.");
+    return;
+  }
+
+  log("Локальная корзина проверена.");
+  log("Предварительная сумма: " + money(total));
+
+  if ($("promo").value.trim()) {
+    log("Промокод указан. Требуется проверка в магазине.");
+  }
+
+  log("Список готов. Откройте магазин для оформления.");
+  copyText(shoppingList());
+});
+
+$("shopLink").addEventListener("click", () => {
+  log("Запрошен переход на официальный сайт магазина.");
+});
+
+["discount", "delivery", "limit"].forEach(id => {
+  $(id).addEventListener("input", calculate);
+});
+
+render();
+log("AutoShop 5 запущен.");
+log("Локальная корзина загружена.");
+</script>
+
+</body>
+</html>
